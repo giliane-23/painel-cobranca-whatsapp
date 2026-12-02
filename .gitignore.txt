@@ -1,0 +1,7 @@
+clientes.xlsx
+*.xlsx
+__pycache__/
+.venv/
+venv/
+.env
+!clientes_exemplo.xlsx

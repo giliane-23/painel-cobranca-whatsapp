@@ -1,0 +1,542 @@
+:root {
+    --bg-color: #F6F4EB;
+    --card-bg: #FFFFFF;
+    --primary-green: #005C4B;
+    --text-dark: #1A2E29;
+    --text-light: #6C7A77;
+    --danger-red: #D93025;
+    --warning-orange: #E67E22;
+    --border-color: #E2DFD2;
+    --input-bg: #F8F7F2;
+    --table-header-bg: #EBE7DA;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', system-ui, sans-serif;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-dark);
+    padding: 2rem;
+}
+
+.container {
+    max-width: 960px;
+    margin: 0 auto;
+}
+
+/* Cabeçalho */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+}
+
+.subtitle {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--primary-green);
+    letter-spacing: 1px;
+}
+
+h1 {
+    font-size: 2rem;
+    color: var(--text-dark);
+    margin-top: 0.2rem;
+}
+
+.btn-primary {
+    background-color: var(--primary-green);
+    color: white;
+    border: none;
+    padding: 0.85rem 1.5rem;
+    border-radius: 30px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: opacity 0.2s;
+}
+
+.btn-primary:hover {
+    opacity: 0.9;
+}
+
+.btn-primary.full-width {
+    width: 100%;
+    justify-content: center;
+    margin-top: 0.5rem;
+    padding: 1rem;
+    font-size: 1rem;
+}
+
+.btn-icon {
+    background: transparent;
+    border: none;
+    color: var(--text-light);
+    font-size: 1.2rem;
+    cursor: pointer;
+    padding: 0.3rem;
+    border-radius: 8px;
+}
+
+.btn-icon:hover {
+    background-color: #F0EDE1;
+    color: var(--text-dark);
+}
+
+/* Cards de Resumo (2 colunas como no print) */
+.cards-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.2rem;
+    margin-bottom: 2rem;
+}
+
+.card {
+    background-color: var(--card-bg);
+    padding: 1.5rem 1.8rem;
+    border-radius: 22px;
+    border: 1px solid var(--border-color);
+}
+
+.card i {
+    font-size: 1.4rem;
+    display: block;
+    margin-bottom: 0.8rem;
+    color: var(--text-dark);
+}
+
+.card h2 {
+    font-size: 1.9rem;
+    font-weight: 700;
+    margin-bottom: 0.2rem;
+}
+
+.card p {
+    color: var(--text-light);
+    font-size: 0.95rem;
+}
+
+.card.danger i, .card.danger h2 { color: var(--danger-red); }
+.card.warning i, .card.warning h2 { color: var(--warning-orange); }
+.card.success i, .card.success h2 { color: var(--primary-green); }
+
+/* Filtros e Busca */
+.filters-section {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.2rem;
+    flex-wrap: wrap;
+}
+
+.search-bar {
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
+    padding: 0.75rem 1.2rem;
+    border-radius: 30px;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    flex: 1;
+    min-width: 260px;
+}
+
+.search-bar i {
+    color: var(--text-light);
+    font-size: 1.1rem;
+}
+
+.search-bar input {
+    border: none;
+    outline: none;
+    width: 100%;
+    background: transparent;
+    font-size: 0.95rem;
+    color: var(--text-dark);
+}
+
+.filter-pills {
+    background-color: var(--table-header-bg);
+    padding: 0.3rem;
+    border-radius: 30px;
+    display: flex;
+    gap: 0.2rem;
+}
+
+.filter-pills button {
+    border: none;
+    background: transparent;
+    padding: 0.55rem 1.2rem;
+    border-radius: 25px;
+    cursor: pointer;
+    color: var(--text-dark);
+    font-weight: 500;
+    font-size: 0.9rem;
+    transition: all 0.2s;
+}
+
+.filter-pills button.active {
+    background-color: var(--card-bg);
+    font-weight: 600;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.06);
+}
+
+/* Tabela */
+.table-container {
+    width: 100%;
+    background-color: var(--card-bg);
+    border-radius: 20px;
+    border: 1px solid var(--border-color);
+    overflow: hidden;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+thead {
+    background-color: var(--table-header-bg);
+}
+
+th {
+    padding: 1rem 1.5rem;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--text-light);
+    letter-spacing: 0.5px;
+}
+
+td {
+    padding: 1.1rem 1.5rem;
+    border-bottom: 1px solid #F0EDE1;
+    font-size: 0.95rem;
+    vertical-align: middle;
+}
+
+tbody tr:last-child td {
+    border-bottom: none;
+}
+
+tbody tr:hover {
+    background-color: #FCFAF5;
+}
+
+.td-nome {
+    font-weight: 600;
+}
+
+.text-danger {
+    display: block;
+    font-size: 0.8rem;
+    color: var(--danger-red);
+    font-weight: 500;
+    margin-top: 0.15rem;
+}
+
+.text-warning {
+    display: block;
+    font-size: 0.8rem;
+    color: var(--warning-orange);
+    font-weight: 500;
+    margin-top: 0.15rem;
+}
+
+.status-chip {
+    display: inline-block;
+    padding: 0.35rem 1rem;
+    border-radius: 20px;
+    font-size: 0.82rem;
+    font-weight: 600;
+}
+
+.status-chip.pending {
+    background-color: #FCE8C8;
+    color: #9A5B13;
+}
+
+.status-chip.paid {
+    background-color: #D4F1E4;
+    color: #005C4B;
+}
+
+/* Modal */
+.modal-overlay {
+    display: none;
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0, 0, 0, 0.45);
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    padding: 1rem;
+}
+
+.modal-overlay.active {
+    display: flex;
+}
+
+.modal {
+    background-color: var(--card-bg);
+    padding: 2rem;
+    border-radius: 26px;
+    width: 100%;
+    max-width: 440px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+}
+
+.modal-header h2 {
+    font-size: 1.4rem;
+}
+
+.form-group {
+    margin-bottom: 1.1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+}
+
+.form-group label {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--text-dark);
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+}
+
+.form-group input, .form-group select {
+    padding: 0.85rem 1rem;
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    background-color: var(--input-bg);
+    font-size: 0.95rem;
+    color: var(--text-dark);
+    outline: none;
+}
+
+.form-group input:focus, .form-group select:focus {
+    border-color: var(--primary-green);
+}
+
+
+/* Alinhamento dos botões de ação na tabela */
+.td-acoes {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    justify-content: flex-end;
+}
+
+/* Efeito vermelho ao passar o mouse na lixeira */
+.btn-delete:hover {
+    color: #dc2626;
+    background-color: rgba(220, 38, 38, 0.1);
+}
+
+
+.sort-dropdown {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+}
+
+/* Destaca o ícone em verde quando algum filtro diferente do padrão estiver ativo */
+#btnFiltroMenu.active {
+    color: var(--primary-green);
+}
+
+/* Menu flutuante ao clicar no ícone */
+.dropdown-menu {
+    display: none;
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0%;
+    left: auto;
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 18px;
+    padding: 0.5rem;
+    min-width: 180px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+    z-index: 100;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.dropdown-menu.show {
+    display: flex;
+}
+
+.dropdown-item {
+    background: none;
+    border: none;
+    text-align: left;
+    padding: 0.65rem 1rem;
+    border-radius: 12px;
+    font-size: 0.9rem;
+    color: var(--text-dark);
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.dropdown-item:hover {
+    background-color: var(--input-bg);
+}
+
+.dropdown-item.active {
+    background-color: var(--primary-green);
+    color: #ffffff;
+    font-weight: 500;
+}
+
+
+/* Botão do microfone dentro da barra de busca */
+.btn-voz {
+    background: none;
+    border: none;
+    color: var(--text-light);
+    font-size: 1.2rem;
+    cursor: pointer;
+    padding: 0.3rem;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+}
+
+.btn-voz:hover {
+    color: var(--primary-green);
+    background-color: var(--input-bg);
+}
+
+/* Efeito pulsante quando estiver ouvindo sua voz */
+.btn-voz.ouvindo {
+    color: var(--danger-red);
+    background-color: rgba(220, 38, 38, 0.12);
+    animation: pulsar 1.2s infinite;
+}
+
+@keyframes pulsar {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.15); }
+    100% { transform: scale(1); }
+}
+
+
+/* =========================================================
+   RESPONSIVIDADE (CELULAR E TELAS MENORES)
+   ========================================================= */
+@media (max-width: 768px) {
+    body {
+        padding: 1rem 0.75rem;
+    }
+
+    /* Cabeçalho: Título em cima e botão Novo Cliente ocupando a largura toda */
+    header {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0.85rem;
+        margin-bottom: 1.5rem;
+    }
+
+    h1 {
+        font-size: 1.55rem;
+    }
+
+    header .btn-primary {
+        width: 100%;
+        justify-content: center;
+    }
+
+    /* Cards de Resumo: Grade 2x2 mais compacta no celular */
+    .cards-grid {
+        gap: 0.75rem;
+        margin-bottom: 1.5rem;
+    }
+
+    .card {
+        padding: 1.1rem;
+        border-radius: 18px;
+    }
+
+    .card h2 {
+        font-size: 1.35rem;
+    }
+
+    .card p {
+        font-size: 0.8rem;
+    }
+
+    /* Barra de Busca + Botão de Filtro (Funil) na mesma linha */
+    .filters-section {
+        gap: 0.6rem;
+    }
+
+    .search-bar {
+        flex: 1;
+        min-width: 0; /* Evita que a barra estoure a largura da tela do celular */
+        padding: 0.65rem 1rem;
+    }
+
+    /* Pílulas (Todos, Atrasados, 7 Dias, Pagos) vão para a linha de baixo */
+    .filter-pills {
+        order: 3;
+        width: 100%;
+        justify-content: space-between;
+        padding: 0.25rem;
+    }
+
+    .filter-pills button {
+        flex: 1;
+        padding: 0.5rem 0.4rem;
+        font-size: 0.8rem;
+        text-align: center;
+    }
+
+    /* Tabela: Habilita deslize lateral suave no celular sem cortar a tela */
+    .table-container {
+        border-radius: 18px;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    th, td {
+        padding: 0.85rem 0.9rem;
+        font-size: 0.85rem;
+        white-space: nowrap;
+    }
+
+    /* Modal no celular */
+    .modal {
+        padding: 1.4rem;
+        border-radius: 22px;
+    }
+
+    .form-row {
+        grid-template-columns: 1fr;
+        gap: 0.8rem;
+    }
+}
