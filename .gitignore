@@ -1,4 +1,5 @@
 clientes.xlsx
+PyWhatKit_DB.txt
 *.xlsx
 __pycache__/
 .venv/
