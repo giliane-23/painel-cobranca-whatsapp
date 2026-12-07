@@ -15,6 +15,7 @@ Sistema web responsivo desenvolvido em **Python (Flask)** para gerenciamento de 
 
 ---
 
+
 ## 🛠️ Tecnologias Utilizadas
 
 - **Backend & Automação:** Python 3, Flask, Pandas, OpenPyXL, PyWhatKit
