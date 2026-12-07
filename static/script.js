@@ -167,6 +167,7 @@ formNovoCliente.addEventListener('submit', async (e) => {
         valor: document.getElementById('valor').value,
         vencimento: document.getElementById('vencimento').value,
         status: document.getElementById('status').value,
+        pix: document.getElementById('pix')?.value || '',
     };
 
     const resposta = await fetch('/api/clientes', {

@@ -1,8 +1,5 @@
 clientes.xlsx
-PyWhatKit_DB.txt
-*.xlsx
+.~lock*
+historico_envios.csv
+perfil_whatsapp/
 __pycache__/
-.venv/
-venv/
-.env
-!clientes_exemplo.xlsx
